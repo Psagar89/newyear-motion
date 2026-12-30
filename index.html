@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 — Motion Card | PS Empire Studio</title>
+<meta name="description" content="Create a free cinematic Happy New Year 2027 card. Pick a poster, add names &amp; message, share a magic link on WhatsApp.">
+<meta property="og:title" content="✨ Happy New Year 2027 — A Motion Card For You">
+<meta property="og:description" content="Someone made a New Year motion card for you. Tap to open your 2027 wish ✨">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://Psagar89.github.io/newyear-motion/">
+<meta property="og:site_name" content="New Year Motion Card">
+<meta property="og:image" content="https://Psagar89.github.io/newyear-motion/images/gold-2027.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://Psagar89.github.io/newyear-motion/images/gold-2027.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{--gold:#ffd166;--gold2:#fff3c4;--ink:#fff8e7;--base:#0a0714}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--base);color:var(--ink);min-height:100vh;overflow-x:hidden}
+  /* ---- persistent living world (bang-motion: one world, camera rig, never static) ---- */
+  #world{position:fixed;inset:0;z-index:0;will-change:transform;overflow:hidden}
+  #worldbg{position:absolute;inset:-6%;background:
+     radial-gradient(60% 45% at 22% 12%,rgba(255,209,102,.16),transparent 70%),
+     radial-gradient(55% 45% at 82% 72%,rgba(225,29,72,.18),transparent 70%),
+     radial-gradient(70% 60% at 50% 100%,rgba(124,58,237,.18),transparent 72%),
+     linear-gradient(160deg,#0a0714,#1b0b18 50%,#0a0714);
+     animation:worlddrift 26s ease-in-out infinite alternate}
+  @keyframes worlddrift{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-2%,1.5%)}}
+  #fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .leak{position:fixed;left:65%;top:-14%;width:640px;height:640px;border-radius:50%;pointer-events:none;z-index:1;opacity:.38;mix-blend-mode:screen;filter:blur(18px);
+    background:radial-gradient(circle,rgba(255,243,196,.9),rgba(255,209,102,.4) 35%,transparent 72%);animation:leakmove 15s ease-in-out infinite alternate}
+  @keyframes leakmove{from{transform:translate(0,0) scale(1)}to{transform:translate(-26vw,20vh) scale(1.35)}}
+  .vignette{position:fixed;inset:0;pointer-events:none;z-index:40;background:radial-gradient(ellipse 85% 75% at 50% 45%,transparent 52%,rgba(0,0,0,.62) 100%)}
+  .wrap{position:relative;z-index:3;max-width:1060px;margin:0 auto;padding:14px 16px 46px}
+
+  /* ---- living typography ---- */
+  .logo{font-size:13px;letter-spacing:4.5px;text-transform:uppercase;color:var(--gold);font-weight:800}
+  .shimmer{background:linear-gradient(100deg,#fff 18%,#ffd166 38%,#fff8dc 50%,#d97706 64%,#fff 84%);background-size:220% 100%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 4.5s linear infinite}
+  @keyframes shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+  .hw{display:inline-block;will-change:transform,opacity}
+
+  header{text-align:center;padding:22px 0 6px}
+  h1{font-family:"Playfair Display",Georgia,serif;font-size:clamp(38px,8.5vw,74px);line-height:1.06;margin:10px 0 8px;font-weight:800}
+  .yrline{font-family:"Great Vibes",cursive;font-size:clamp(44px,10vw,86px);line-height:1;color:var(--gold);text-shadow:0 0 40px rgba(255,209,102,.45)}
+  .sub{color:#fde68a;font-size:15px;max-width:580px;margin:10px auto 0;line-height:1.55}
+  .pill{display:inline-block;margin-top:14px;background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.4);border-radius:999px;padding:8px 18px;font-size:13px;color:#ffe9a8}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px;align-items:start}
+  @media(max-width:800px){.grid{grid-template-columns:1fr}}
+  .panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,209,102,.2);border-radius:22px;padding:20px;backdrop-filter:blur(12px);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .panel h2{font-family:"Playfair Display",Georgia,serif;font-size:20px;margin-bottom:6px;color:var(--gold2)}
+  label{font-size:13px;font-weight:700;color:#fef3c7;display:block;margin:14px 0 6px}
+  input,textarea{width:100%;background:rgba(0,0,0,.4);border:1.5px solid rgba(255,255,255,.22);border-radius:12px;color:#fff;padding:13px 14px;font-size:16px;font-family:inherit;outline:none}
+  input:focus,textarea:focus{border-color:var(--gold)}
+  textarea{min-height:82px;resize:vertical;line-height:1.5}
+  .hint{font-size:12px;color:#fcd34d;margin-top:6px;line-height:1.5}
+  .presets{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+  .chip{background:rgba(255,255,255,.11);border:1px solid rgba(255,209,102,.3);color:#fff;border-radius:999px;padding:7px 13px;font-size:12.5px;cursor:pointer;font-family:inherit}
+  .chip:active{transform:scale(.96)}
+  .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:6px}
+  .themebtn{border:2.5px solid rgba(255,255,255,.18);border-radius:13px;padding:0;overflow:hidden;cursor:pointer;background:#1a0a0a;position:relative}
+  .themebtn img{width:100%;aspect-ratio:3/3.3;object-fit:cover;display:block}
+  .themebtn span{position:absolute;inset:auto 0 0;font-size:10.5px;font-weight:800;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8));padding:14px 4px 6px;text-shadow:0 1px 4px #000}
+  .themebtn.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+  .btn{display:block;width:100%;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;text-align:center;text-decoration:none}
+  .btn-main{background:linear-gradient(90deg,#b45309,#f59e0b,#fde047);color:#1c0a04;margin-top:18px;box-shadow:0 12px 30px rgba(245,158,11,.4)}
+  .btn-main:active{transform:scale(.98)}
+  .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+  .linkbox{display:none;margin-top:18px;background:rgba(34,197,94,.12);border:1.5px dashed #4ade80;border-radius:16px;padding:16px}
+  .linkbox.show{display:block}
+  .shortlink{display:block;width:100%;margin:10px 0 2px;background:rgba(0,0,0,.45);border:1.5px solid rgba(74,222,128,.6);border-radius:12px;padding:12px;color:#bbf7d0;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;font-family:ui-monospace,Menlo,monospace}
+  .sharegrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+  .sharebtn{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:12px 8px;font-weight:800;font-size:14px;color:#fff;text-decoration:none}
+  .sharebtn.wa{background:#22c55e}.sharebtn.tg{background:#229ed9}.sharebtn.fb{background:#1877f2}.sharebtn.x{background:#111;border:1px solid rgba(255,255,255,.35)}
+  .copied{color:#4ade80;font-size:13px;font-weight:700;text-align:center;margin-top:9px;min-height:18px}
+
+  /* ================= THE MOTION POSTER / STAGE ================= */
+  .stage{position:sticky;top:14px}
+  @media(max-width:800px){.stage{position:static}}
+  .poster{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;max-height:650px;width:100%;max-width:500px;margin:0 auto;
+    box-shadow:0 34px 80px rgba(0,0,0,.65),0 0 0 2px rgba(255,209,102,.45);background:#2a0d12}
+  .cam{position:absolute;inset:0;will-change:transform}
+  .poster-img{width:100%;height:100%;object-fit:cover;display:block;animation:kenburns 16s ease-in-out infinite alternate}
+  @keyframes kenburns{from{transform:scale(1.04) translateY(0)}to{transform:scale(1.15) translateY(-1.8%)}}
+  .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.48),transparent 34%,transparent 55%,rgba(0,0,0,.5))}
+  .bigyear{position:absolute;top:5%;left:0;right:0;text-align:center;z-index:3;pointer-events:none}
+  .bigyear .mc{font-family:"Great Vibes",cursive;font-size:clamp(42px,10vw,62px);color:#fff;text-shadow:0 4px 26px rgba(0,0,0,.7),0 0 40px rgba(255,209,102,.5)}
+  .bigyear .yn{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:clamp(46px,11vw,72px);letter-spacing:4px;
+    background:linear-gradient(100deg,#fff,#ffd166,#fff8dc,#f59e0b,#fff);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 4s linear infinite;line-height:1}
+  .ch{display:inline-block;will-change:transform,opacity,filter}
+  .glass{position:absolute;left:5%;right:5%;bottom:4.5%;z-index:3;background:rgba(20,8,14,.62);border:1.5px solid rgba(255,209,102,.5);border-radius:20px;
+    padding:18px 20px 16px;text-align:center;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+  .dear{font-family:"Playfair Display",Georgia,serif;font-size:clamp(19px,4.6vw,24px);font-weight:800;color:#ffe9a8}
+  .msg{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(14.5px,3.8vw,17px);line-height:1.6;color:#fff7e6;margin:9px 0 2px;white-space:pre-wrap}
+  .from{margin-top:11px;font-size:13.5px;color:#fecdd3}
+  .from b{font-family:"Great Vibes",cursive;font-size:26px;color:var(--gold);font-weight:400}
+  .site{position:absolute;top:12px;right:16px;z-index:3;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.85);text-shadow:0 1px 6px #000}
+  .spark{position:absolute;border-radius:50%;background:var(--gold);box-shadow:0 0 9px 2px rgba(255,209,102,.85);z-index:2;pointer-events:none;animation:twinkle 2.6s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.3)}}
+
+  /* ---- receiver overlay (single world, tap to enter) ---- */
+  #giftOverlay{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(8,4,14,.48);cursor:pointer;text-align:center;padding:20px;transition:opacity .65s}
+  #giftOverlay.hide{opacity:0;pointer-events:none}
+  .gift{font-size:96px;animation:bob 1.7s ease-in-out infinite;filter:drop-shadow(0 18px 28px rgba(0,0,0,.6))}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+  .tapopen{font-size:21px;font-weight:800;margin-top:12px;text-shadow:0 2px 12px #000}
+  .tapopen2{color:#ffe4e6;font-size:14px;margin-top:6px;line-height:1.5;text-shadow:0 1px 8px #000}
+  .btn-replay{background:rgba(255,209,102,.15);color:var(--gold);border:1.5px solid rgba(255,209,102,.55);margin-top:12px;display:none}
+  .giftrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+  .giftcat{border:1.5px solid rgba(255,209,102,.55);color:var(--gold);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;text-decoration:none;background:rgba(255,209,102,.08)}
+  .affdisc{text-align:center;font-size:10.5px;color:rgba(255,255,255,.55);margin-top:7px}
+  .adslot{margin-top:16px;border:1.5px dashed rgba(255,255,255,.3);border-radius:14px;padding:13px;text-align:center;color:#fcd34d;font-size:12.5px;line-height:1.55}
+  footer{margin-top:32px;text-align:center;color:#fcd34d;font-size:13.5px;line-height:1.75;position:relative;z-index:3}
+  footer a{color:var(--gold);font-weight:700;text-decoration:none}
+  .musicbtn{position:fixed;right:16px;bottom:16px;z-index:70;width:56px;height:56px;border-radius:50%;border:2px solid rgba(255,209,102,.6);background:rgba(180,83,9,.92);color:#fff;font-size:23px;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+  @media (prefers-reduced-motion: reduce){.poster-img,.gift,.leak,.spark,.shimmer,#worldbg{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="world"><div id="worldbg"></div><canvas id="fw"></canvas></div>
+<div class="leak"></div><div class="vignette"></div>
+<div class="wrap">
+  <div class="logo">✨ New Year Motion Card · PS Empire Studio</div>
+  <header>
+    <h1><span class="hw">Happy New Year,</span> <span class="hw shimmer">2027!</span></h1>
+    <div class="yrline hw">A wish that moves.</div>
+    <p class="sub">Pick a golden poster, add two names &amp; a message — get a cinematic magic link. Your friend taps the gift 🎁 and the wish opens like a movie title.</p>
+    <div class="pill">✨ Free · No signup · Share on WhatsApp</div>
+  </header>
+
+  <main class="grid" id="creator">
+    <section class="panel">
+      <h2>✍️ Create your 2027 card</h2>
+      <label>🎁 Friend's name (receiver)</label><input id="toName" type="text" placeholder="e.g. Priya" maxlength="30" autocomplete="off">
+      <label>💌 Your name (sender)</label><input id="fromName" type="text" placeholder="e.g. Rahul" maxlength="30" autocomplete="off">
+      <label>Message</label><textarea id="msg" maxlength="280"></textarea>
+      <div class="hint">Tap a preset, or write your own:</div>
+      <div class="presets">
+        <button class="chip" data-preset="warm">❤️ Warm</button>
+        <button class="chip" data-preset="ambition">🚀 Big dreams</button>
+        <button class="chip" data-preset="family">🏠 Family</button>
+        <button class="chip" data-preset="short">✨ Short</button>
+      </div>
+      <label>🎨 Pick a poster design</label>
+      <div class="themes" id="themes"></div>
+      <button class="btn btn-main" id="generate">✨ Generate My 2027 Card Link</button>
+      <div class="linkbox" id="linkbox">
+        <strong>🎉 Your motion card is ready — share it!</strong>
+        <button class="shortlink" id="linkurl" type="button">…</button>
+        <div class="hint" id="linkHint" style="text-align:center">Tap to copy</div>
+        <div class="sharegrid">
+          <a class="sharebtn wa" id="waShare" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a class="sharebtn tg" id="tgShare" href="#" target="_blank" rel="noopener">✈️ Telegram</a>
+          <a class="sharebtn fb" id="fbShare" href="#" target="_blank" rel="noopener">📘 Facebook</a>
+          <a class="sharebtn x" id="xShare" href="#" target="_blank" rel="noopener">𝕏 Post</a>
+        </div>
+        <div class="row2" style="margin-top:10px"><button class="btn btn-ghost" id="copyBtn">📋 Copy Link</button><button class="btn btn-ghost" id="nativeShare" style="display:none">↗ Share…</button></div>
+        <div class="copied" id="copiedMsg"></div>
+      </div>
+      <div class="adslot">📢 <b>Ad slot</b> — paste AdSense / Monetag code here to earn per view.</div>
+    </section>
+
+    <section class="stage">
+      <div class="poster" id="previewCard">
+        <div class="cam" id="pvCam"><img class="poster-img" id="pvImg" src="images/gold-2027.jpg" alt="New Year 2027 poster"></div>
+        <div class="scrim"></div>
+        <div class="bigyear"><div class="mc">Happy New Year</div><div class="yn">2027</div></div>
+        <div class="glass">
+          <div class="dear" id="pvTo">Dear Friend,</div>
+          <div class="msg" id="pvMsg"></div>
+          <div class="from">With love &amp; warm wishes,<br><b id="pvFrom">Your Friend</b></div>
+        </div>
+        <div class="site">New Year Motion</div>
+      </div>
+      <div class="giftrow">
+        <a class="giftcat" data-q="new year gifts" href="#" target="_blank" rel="noopener sponsored">🎁 New Year Gifts</a>
+        <a class="giftcat" data-q="chocolates gift box" href="#" target="_blank" rel="noopener sponsored">🍫 Chocolates</a>
+        <a class="giftcat" data-q="new year greeting cards" href="#" target="_blank" rel="noopener sponsored">💌 Greeting Cards</a>
+      </div>
+      <div class="affdisc">Affiliate links — price same for you, we may earn a small commission. ✨</div>
+    </section>
+  </main>
+
+  <section id="viewer" style="display:none;max-width:520px;margin:20px auto 0">
+    <div class="poster" id="vCard">
+      <div class="cam" id="vCam"><img class="poster-img" id="vImg" src="images/gold-2027.jpg" alt="Your New Year card"></div>
+      <div class="scrim"></div>
+      <div class="bigyear"><div class="mc" id="vMc">Happy New Year</div><div class="yn" id="vYn">2027</div></div>
+      <div class="glass">
+        <div class="dear" id="vTo">Dear Friend,</div>
+        <div class="msg" id="vMsg"></div>
+        <div class="from">With love &amp; warm wishes,<br><b id="vFrom">Your Friend</b></div>
+      </div>
+      <div class="site">New Year Motion</div>
+      <div id="giftOverlay">
+        <div class="gift">🎁</div>
+        <div class="tapopen" id="tapTitle">A 2027 wish is waiting!</div>
+        <div class="tapopen2">Someone made this motion card just for you.<br>Tap the gift to open ✨</div>
+      </div>
+    </div>
+    <button class="btn btn-replay" id="replayBtn">↻ Replay the magic</button>
+    <a class="btn btn-main" id="createOwn" href="?">✨ Create your own 2027 card</a>
+    <div class="giftrow">
+      <a class="giftcat" data-q="new year gifts" href="#" target="_blank" rel="noopener sponsored">🎁 New Year Gifts</a>
+      <a class="giftcat" data-q="chocolates gift box" href="#" target="_blank" rel="noopener sponsored">🍫 Chocolates</a>
+      <a class="giftcat" data-q="new year greeting cards" href="#" target="_blank" rel="noopener sponsored">💌 Greeting Cards</a>
+    </div>
+    <div class="affdisc">Affiliate links — price same for you, we may earn a small commission. ✨</div>
+    <div class="adslot">📢 <b>Ad slot</b> — ad code here (receiver page gets the most views!)</div>
+  </section>
+
+  <footer>
+    Made free with ❤️ by <b style="color:#fff">PS Empire Studio</b><br>
+    <span id="hireLine"></span>
+  </footer>
+</div>
+<button class="musicbtn" id="musicBtn" title="Play New Year chime">🔇</button>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+"use strict";
+/* ============ CONFIG ============ */
+var MY_WHATSAPP = "918829924189";
+var TAG_IN = "psempirestudi-21";
+var TAG_US = "psempireusa-20";
+/* =============================== */
+var $ = function(id){ return document.getElementById(id); };
+var RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var HAS_GSAP = typeof window.gsap !== "undefined" && !RM;
+var isUS = false;
+try{ var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||""), lg=(navigator.language||"").toLowerCase();
+  isUS = /America\//i.test(tz) || lg==="en-us" || lg.indexOf("-us")>-1; }catch(e){}
+document.querySelectorAll(".giftcat").forEach(function(a){
+  a.href="https://www."+(isUS?"amazon.com":"amazon.in")+"/s?k="+encodeURIComponent(a.dataset.q)+"&tag="+(isUS?TAG_US:TAG_IN);
+});
+$("hireLine").innerHTML='Want a page like this for your shop or business? <a href="https://wa.me/'+MY_WHATSAPP+'?text='+encodeURIComponent("Hi! I saw the New Year Motion Card and want a website/page for my business.")+'" target="_blank" rel="noopener">Chat on WhatsApp →</a>';
+
+var PRESETS = {
+  warm:"May 2027 bring you warm mornings, sweet moments, good health and every little thing you wished for. Happy New Year! ✨",
+  ambition:"New year, new chapters. May 2027 turn your boldest plans into your proudest stories. Go shine! 🚀",
+  family:"Happy New Year to the people who make every day feel like home. Grateful for you all — cheers to 2027 together ❤️",
+  short:"Happy New Year 2027! Wishing you joy, luck and a year full of beautiful surprises ✨"
+};
+var THEMES=[
+  {k:"gold2027", n:"2027 Gold",   f:"gold-2027.jpg",    o:"50% 42%"},
+  {k:"velvet",   n:"Gold Velvet", f:"gold-script.jpg",  o:"50% 38%"},
+  {k:"tree",     n:"Gold Tree",   f:"gold-tree.jpg",    o:"50% 42%"},
+  {k:"bokeh",    n:"Golden Bokeh",f:"bokeh-baubles.jpg",o:"50% 45%"},
+  {k:"stage",    n:"Golden Stage",f:"stage.jpg",        o:"50% 50%"},
+  {k:"emerald",  n:"Emerald Gold",f:"green-script.jpg", o:"50% 38%"}
+];
+var state={theme:"gold2027",link:""};
+function themeByKey(k){ for(var i=0;i<THEMES.length;i++) if(THEMES[i].k===k) return THEMES[i]; return THEMES[0]; }
+
+/* ---- fireworks / golden sparks (persistent living background) ---- */
+(function(){
+  var c=$("fw"), ctx=c.getContext("2d"), sparks=[];
+  function resize(){ c.width=innerWidth; c.height=innerHeight; }
+  resize(); addEventListener("resize",resize);
+  function burst(x,y,n){
+    for(var i=0;i<(n||22);i++){ var a=Math.random()*6.28, s=Math.random()*3.4+0.8;
+      sparks.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,decay:0.012+Math.random()*0.015,r:Math.random()*2+1});
+    }
+  }
+  setInterval(function(){ if(RM) return; burst(innerWidth*(0.15+Math.random()*0.7), innerHeight*(0.1+Math.random()*0.5), 18); },2400);
+  (function loop(){
+    ctx.clearRect(0,0,c.width,c.height);
+    for(var i=sparks.length-1;i>=0;i--){ var p=sparks[i];
+      p.x+=p.vx; p.y+=p.vy; p.vy+=0.03; p.life-=p.decay;
+      if(p.life<=0){ sparks.splice(i,1); continue; }
+      ctx.globalAlpha=p.life; ctx.fillStyle= i%3===0 ? "#fff8dc" : "#ffd166";
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fill();
+    }
+    ctx.globalAlpha=1; requestAnimationFrame(loop);
+  })();
+  window.__burst=burst;
+})();
+function spawnSparkles(poster){
+  if(RM||!poster) return;
+  for(var i=0;i<14;i++){ var s=document.createElement("div"); s.className="spark";
+    var sz=3+Math.random()*5; s.style.width=s.style.height=sz+"px";
+    s.style.left=(4+Math.random()*92)+"%"; s.style.top=(4+Math.random()*92)+"%";
+    s.style.animationDelay=(Math.random()*2.6)+"s"; poster.appendChild(s); }
+}
+spawnSparkles($("previewCard")); spawnSparkles($("vCard"));
+
+/* ---- New Year chime (synthesized, no audio file) ---- */
+var audioCtx=null, musicTimer=null, musicOn=false;
+var MELODY=[[392,.5],[392,.5],[392,1],[392,.5],[440,.5],[392,.5],[494,1],[523,1.5],[494,.5],[523,.5],[587,1],[523,1],[587,.5],[784,1.5]];
+function note(f,d,delay){
+  var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type="triangle"; o.frequency.value=f;
+  var t=audioCtx.currentTime+delay;
+  g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.14,t+.04); g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t+d+.05);
+}
+function playMelody(){ var t=0; MELODY.forEach(function(n){ note(n[0],n[1]*.42,t); t+=n[1]*.42; }); musicTimer=setTimeout(playMelody,t*1000+600); }
+$("musicBtn").addEventListener("click",function(){
+  if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended") audioCtx.resume();
+  musicOn=!musicOn; this.textContent=musicOn?"🎵":"🔇";
+  if(musicOn) playMelody(); else clearTimeout(musicTimer);
+});
+
+/* ---- poster helpers (bang-motion: living type + camera rig + parallax) ---- */
+function splitChars(el){
+  if(!el||el.dataset.split) return;
+  var txt=el.textContent; el.textContent=""; el.dataset.split="1";
+  txt.split("").forEach(function(ch){ var s=document.createElement("span"); s.className="ch";
+    s.textContent=(ch===" ")?"\u00A0":ch; el.appendChild(s); });
+}
+function addParallax(poster,cam){
+  if(RM||!poster||!cam) return; var raf=false;
+  poster.addEventListener("pointermove",function(e){
+    if(raf) return; raf=true; var r=poster.getBoundingClientRect();
+    var rx=(e.clientX-r.left)/r.width-.5, ry=(e.clientY-r.top)/r.height-.5;
+    requestAnimationFrame(function(){ raf=false;
+      if(HAS_GSAP) gsap.to(cam,{x:-rx*12,y:-ry*9,duration:.7,ease:"power2.out",overwrite:"auto"});
+      else cam.style.transform="translate("+(-rx*12)+"px,"+(-ry*9)+"px)"; });
+  });
+}
+function applyThemeToPoster(t,poster,img){
+  img.style.objectPosition=t.o||"50% 45%";
+  var pre=new Image(); pre.src="images/"+t.f;
+  var done=function(){ img.src="images/"+t.f; };
+  if(pre.complete) done(); else { pre.onload=done; pre.onerror=done; }
+}
+
+/* ---- creator ---- */
+THEMES.forEach(function(t){
+  var b=document.createElement("button"); b.className="themebtn"+(t.k===state.theme?" sel":""); b.dataset.k=t.k;
+  b.innerHTML='<img loading="lazy" src="images/'+t.f+'" alt="'+t.n+'" style="object-position:'+t.o+'"><span>'+t.n+'</span>';
+  b.addEventListener("click",function(){ setTheme(t.k,true); }); $("themes").appendChild(b);
+});
+setTimeout(function(){ THEMES.forEach(function(t){ var i=new Image(); i.src="images/"+t.f; }); },1200);
+function setTheme(k,animate){
+  var t=themeByKey(k); state.theme=t.k;
+  applyThemeToPoster(t,$("previewCard"),$("pvImg"));
+  document.querySelectorAll(".themebtn").forEach(function(el){ el.classList.toggle("sel",el.dataset.k===t.k); });
+  if(animate&&HAS_GSAP){
+    gsap.fromTo("#pvCam",{scale:1.07,opacity:.35},{scale:1,opacity:1,duration:.8,ease:"power3.out",overwrite:"auto"});
+    gsap.fromTo("#previewCard .glass > *",{y:14,opacity:0},{y:0,opacity:1,duration:.55,ease:"power3.out",stagger:.07,overwrite:"auto"});
+  }
+}
+function refreshPreview(){
+  $("pvTo").textContent="Dear "+($("toName").value.trim()||"Friend")+",";
+  $("pvFrom").textContent=$("fromName").value.trim()||"Your Friend";
+  $("pvMsg").textContent=$("msg").value.trim()||PRESETS.warm;
+}
+["toName","fromName","msg"].forEach(function(id){ $(id).addEventListener("input",refreshPreview); });
+document.querySelectorAll("[data-preset]").forEach(function(b){ b.addEventListener("click",function(){ $("msg").value=PRESETS[b.dataset.preset]; refreshPreview(); }); });
+$("msg").value=PRESETS.warm; refreshPreview();
+addParallax($("previewCard"),$("pvCam"));
+
+function setShareLinks(u){
+  var text="✨ I made a Happy New Year 2027 motion card for you! Tap the gift to open 🎁";
+  $("waShare").href="https://wa.me/?text="+encodeURIComponent(text+"\n"+u);
+  $("tgShare").href="https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(text);
+  $("fbShare").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(u);
+  $("xShare").href="https://twitter.com/intent/tweet?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(text);
+}
+function shortenUrl(longUrl){
+  function alias(){ return "ny2027"+Math.random().toString(36).slice(2,6); }
+  var tries=[
+    function(){ return fetch("https://is.gd/create.php?format=simple&url="+encodeURIComponent(longUrl)+"&shorturl="+alias()).then(function(r){return r.text();}); },
+    function(){ return fetch("https://cleanuri.com/api/v1/shorten",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:longUrl})}).then(function(r){return r.json();}).then(function(j){return j.result;}); },
+    function(){ return fetch("https://clck.ru/--?url="+encodeURIComponent(longUrl)).then(function(r){return r.text();}); },
+    function(){ return fetch("https://tinyurl.com/api-create.php?url="+encodeURIComponent(longUrl)).then(function(r){return r.text();}); }
+  ];
+  function attempt(i){
+    if(i>=tries.length) return Promise.resolve(null);
+    var timeout=new Promise(function(_,rej){ setTimeout(rej,6000); });
+    return Promise.race([tries[i](),timeout])
+      .then(function(s){ s=String(s||"").trim(); return /^https?:\/\//.test(s)?s:attempt(i+1); })
+      .catch(function(){ return attempt(i+1); });
+  }
+  return attempt(0);
+}
+$("generate").addEventListener("click",function(){
+  var to=$("toName").value.trim()||"Friend", from=$("fromName").value.trim()||"Your Friend", msg=$("msg").value.trim()||PRESETS.warm;
+  var base=location.href.split("?")[0].split("#")[0];
+  var mVal=msg;
+  ["warm","ambition","family","short"].forEach(function(k,i){ if(PRESETS[k]===msg) mVal="p"+i; });
+  var url=base+"?n="+encodeURIComponent(to)+"&s="+encodeURIComponent(from)+"&m="+encodeURIComponent(mVal)+"&t="+state.theme;
+  state.link=url; state.gen=(state.gen||0)+1; var myGen=state.gen;
+  $("linkurl").textContent="⏳ Creating short link…"; $("linkHint").textContent="Ek second rukiye…";
+  setShareLinks(url); $("linkbox").classList.add("show"); $("copiedMsg").textContent="";
+  $("linkbox").scrollIntoView({behavior:"smooth",block:"center"});
+  if(window.__burst) window.__burst(innerWidth*.5,innerHeight*.3,48);
+  shortenUrl(url).then(function(short){
+    if(myGen!==state.gen) return;
+    if(short){ state.link=short; $("linkurl").textContent=short; $("linkHint").textContent="✅ Short link ready — tap karke copy karo"; setShareLinks(short); }
+    else { $("linkurl").textContent=url; $("linkHint").textContent="Link ready — tap karke copy karo"; }
+  });
+});
+if(navigator.share) $("nativeShare").style.display="block";
+$("nativeShare").addEventListener("click",function(){ if(navigator.share) navigator.share({title:"✨ Happy New Year 2027",text:"✨ I made a 2027 motion card for you!",url:state.link}).catch(function(){}); });
+$("linkurl").addEventListener("click",function(){ $("copyBtn").click(); });
+$("copyBtn").addEventListener("click",function(){ var done=function(){ $("copiedMsg").textContent="✅ Link copied! WhatsApp / Instagram bio me paste karo."; };
+  function fallback(){ var ta=document.createElement("textarea"); ta.value=state.link; document.body.appendChild(ta); ta.select();
+    try{document.execCommand("copy"); done();}catch(e){ $("copiedMsg").textContent="Copy manually: "+state.link; } ta.remove(); }
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(state.link).then(done).catch(fallback); else fallback();
+});
+
+function confettiBurst(){
+  if(RM) return;
+  var em=["✨","🎁","⭐","🎉","🎊","🥂","💫"];
+  for(var i=0;i<50;i++){ var s=document.createElement("div"); s.className="confetti";
+    s.textContent=em[i%em.length]; s.style.position="fixed"; s.style.top="-30px"; s.style.zIndex=65; s.style.pointerEvents="none";
+    s.style.left=(Math.random()*96)+"vw"; s.style.fontSize=(16+Math.random()*20)+"px";
+    s.style.animation="fall "+(2.3+Math.random()*2)+"s linear "+(Math.random()*.6)+"s forwards";
+    document.body.appendChild(s); setTimeout((function(el){return function(){el.remove();};})(s),5400); }
+}
+if(!document.getElementById("fallAnim")){
+  var st=document.createElement("style"); st.id="fallAnim"; st.textContent="@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}"; document.head.appendChild(st);
+}
+
+/* ---- receiver cinematic open (bang-motion: camera push + staggered living type) ---- */
+var params=new URLSearchParams(location.search);
+var isReceiver=params.has("n")||params.has("s")||params.has("to")||params.has("from");
+var rTo=params.get("n")||params.get("to"), rFrom=params.get("from")||params.get("s");
+var rMsg=params.get("m")||params.get("msg");
+if(rMsg&&/^p[0-3]$/.test(rMsg)) rMsg=PRESETS[["warm","ambition","family","short"][+rMsg.slice(1)]];
+var openTl=null, opened=false;
+function buildOpenTl(){
+  if(openTl||!HAS_GSAP) return;
+  openTl=gsap.timeline({paused:true});
+  openTl.fromTo("#vCam",{scale:1.24},{scale:1,duration:2.2,ease:"power2.out"},0)
+    .fromTo("#vCard .mc .ch",{yPercent:80,opacity:0,scaleY:1.45},{yPercent:0,opacity:1,scaleY:1,duration:.9,ease:"power4.out",stagger:.03,immediateRender:false},.15)
+    .fromTo("#vCard .yn .ch",{yPercent:90,opacity:0,scaleY:1.5},{yPercent:0,opacity:1,scaleY:1,duration:1,ease:"power4.out",stagger:.09,immediateRender:false},.55)
+    .fromTo("#vCard .glass > *",{y:28,opacity:0},{y:0,opacity:1,duration:.7,ease:"power3.out",stagger:.13,immediateRender:false},.9)
+    .fromTo("#vCard .site",{opacity:0},{opacity:1,duration:.6},1.4);
+}
+function openCard(){
+  if(opened) return; opened=true;
+  $("giftOverlay").classList.add("hide");
+  confettiBurst();
+  if(window.__burst){ window.__burst(innerWidth*.5,innerHeight*.38,60); window.__burst(innerWidth*.25,innerHeight*.25,35); window.__burst(innerWidth*.75,innerHeight*.3,35); }
+  $("replayBtn").style.display="block";
+  if(HAS_GSAP){ buildOpenTl(); if(openTl) openTl.play(0); }
+  if(!musicOn) $("musicBtn").click();
+  if(!RM) gsap.to("#world",{scale:1.06,duration:1.6,ease:"power2.out",yoyo:true,repeat:1});
+}
+if(isReceiver){
+  $("creator").style.display="none";
+  document.querySelector(".sub").textContent="Someone made a 2027 motion card just for you ✨ Tap the gift to open your surprise!";
+  $("viewer").style.display="block";
+  var t=themeByKey(params.get("t")||"gold2027"); applyThemeToPoster(t,$("vCard"),$("vImg"));
+  $("vTo").textContent="Dear "+(rTo||"Friend")+",";
+  $("vFrom").textContent=rFrom||"Your Friend";
+  $("vMsg").textContent=rMsg||PRESETS.warm;
+  $("tapTitle").textContent=(rTo?"🎁 "+rTo+", a 2027 wish awaits!":"A 2027 wish is waiting!");
+  $("createOwn").href=location.href.split("?")[0];
+  document.title="✨ Happy New Year 2027, "+(rTo||"Friend")+"!";
+  splitChars($("vMc")); splitChars($("vYn"));
+  addParallax($("vCard"),$("vCam"));
+  buildOpenTl();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(buildOpenTl);
+  $("giftOverlay").addEventListener("click",openCard);
+  $("replayBtn").addEventListener("click",function(){ if(HAS_GSAP){ buildOpenTl(); if(openTl) openTl.restart(); } confettiBurst(); });
+}
+/* entrance (creator view) */
+if(HAS_GSAP&&!isReceiver){
+  var intro=gsap.timeline({defaults:{ease:"power4.out"}});
+  intro.from(".hw",{yPercent:75,opacity:0,duration:1,stagger:.12})
+       .from(".panel",{y:36,opacity:0,duration:.85,ease:"power3.out"},"-=.6")
+       .fromTo("#pvCam",{scale:1.12,opacity:.3},{scale:1,opacity:1,duration:1.2,ease:"power3.out"},"-=.7")
+       .from("#previewCard .glass > *",{y:18,opacity:0,duration:.6,stagger:.09,ease:"power3.out"},"-=.8");
+}
+</script>
+</body>
+</html>
