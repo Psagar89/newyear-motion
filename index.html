@@ -77,6 +77,19 @@
   .sharebtn{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;padding:12px 8px;font-weight:800;font-size:14px;color:#fff;text-decoration:none}
   .sharebtn.wa{background:#22c55e}.sharebtn.tg{background:#229ed9}.sharebtn.fb{background:#1877f2}.sharebtn.x{background:#111;border:1px solid rgba(255,255,255,.35)}
   .copied{color:#4ade80;font-size:13px;font-weight:700;text-align:center;margin-top:9px;min-height:18px}
+  .mediabox{margin-top:14px;background:rgba(255,209,102,.07);border:1px solid rgba(255,209,102,.25);border-radius:14px;padding:12px}
+  .mediabox h3{font-size:13.5px;color:var(--gold);margin-bottom:8px}
+  .mediarow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+  .mini{border:1px solid rgba(255,209,102,.45);background:rgba(0,0,0,.35);color:var(--gold2);border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit}
+  .mini.rec{background:#be123c;color:#fff;border-color:#fb7185}
+  .mini:active{transform:scale(.96)}
+  .thumb{width:46px;height:46px;border-radius:10px;object-fit:cover;border:2px solid var(--gold);display:none}
+  .recstat{font-size:12px;color:#fda4af;font-weight:700}
+  .voicebar{display:none;align-items:center;justify-content:center;gap:10px;margin-top:11px;background:rgba(255,209,102,.15);border:1.5px solid rgba(255,209,102,.6);border-radius:999px;padding:9px 14px;cursor:pointer}
+  .voicebar .play{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#2a0d04;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;flex:none}
+  .voicebar .vlabel{font-size:13px;font-weight:800;color:#fff8e7}
+  .voicebar.playing .play{animation:pulse 1s infinite}
+  @keyframes pulse{50%{transform:scale(1.18);box-shadow:0 0 18px rgba(255,209,102,.8)}}
 
   /* ================= THE MOTION POSTER / STAGE ================= */
   .stage{position:sticky;top:14px}
@@ -147,6 +160,22 @@
       </div>
       <label>🎨 Pick a poster design</label>
       <div class="themes" id="themes"></div>
+      <div class="mediabox">
+        <h3>📷 Photo + 🎙️ Voice wish (optional, makes it extra personal)</h3>
+        <div class="mediarow">
+          <label for="photoIn" class="mini">📷 Add photo</label>
+          <input id="photoIn" type="file" accept="image/*" style="display:none" onchange="onPhoto(event)">
+          <img id="photoThumb" class="thumb" alt="photo preview">
+          <button class="mini" id="clearPhoto" style="display:none" onclick="clearPhoto()">✕ Photo</button>
+        </div>
+        <div class="mediarow">
+          <button class="mini" id="recBtn" onclick="toggleRec()">🎙️ Record voice (max 6s)</button>
+          <button class="mini" id="playRec" style="display:none" onclick="playRec()">▶ Play</button>
+          <button class="mini" id="clearVoice" style="display:none" onclick="clearVoice()">✕ Voice</button>
+          <span class="recstat" id="recStat"></span>
+        </div>
+        <div class="hint">Photo aur voice link ke andar hi encode ho jate hain — koi upload/server nahi, poori tarah private. WhatsApp par share karo ✅</div>
+      </div>
       <button class="btn btn-main" id="generate">✨ Generate My 2027 Card Link</button>
       <div class="linkbox" id="linkbox">
         <strong>🎉 Your motion card is ready — share it!</strong>
@@ -173,6 +202,7 @@
           <div class="dear" id="pvTo">Dear Friend,</div>
           <div class="msg" id="pvMsg"></div>
           <div class="from">With love &amp; warm wishes,<br><b id="pvFrom">Your Friend</b></div>
+          <div class="voicebar" id="pvVoice"><span class="play">▶</span><span class="vlabel">🎙️ Voice wish from sender</span></div>
         </div>
         <div class="site">New Year Motion</div>
       </div>
@@ -194,6 +224,7 @@
         <div class="dear" id="vTo">Dear Friend,</div>
         <div class="msg" id="vMsg"></div>
         <div class="from">With love &amp; warm wishes,<br><b id="vFrom">Your Friend</b></div>
+        <div class="voicebar" id="vVoice"><span class="play">▶</span><span class="vlabel">🎙️ Play voice wish</span><span id="vVoiceDur" style="font-size:11px;color:var(--gold)"></span></div>
       </div>
       <div class="site">New Year Motion</div>
       <div id="giftOverlay">
@@ -380,6 +411,102 @@ function shortenUrl(longUrl){
   }
   return attempt(0);
 }
+/* ---- MEDIA MODULE: photo + voice inside URL fragment (zero server, private) ---- */
+var MEDIA={p:"",a:"",t:"",d:0}, _rec=null, _stream=null, _chunks=[], _recSec=0, _recTimer=null, _voiceEl=null;
+function blobToB64(blob){ return new Promise(function(res,rej){ var r=new FileReader(); r.onload=function(){ res(String(r.result).split(",")[1]||""); }; r.onerror=rej; r.readAsDataURL(blob); }); }
+function onPhoto(e){
+  var f=e.target.files&&e.target.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      var max=280, sc=Math.min(1,max/Math.max(img.width,img.height));
+      var cv=document.createElement("canvas"); cv.width=Math.round(img.width*sc); cv.height=Math.round(img.height*sc);
+      cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+      MEDIA.p=cv.toDataURL("image/jpeg",0.5).split(",")[1];
+      $("photoThumb").src="data:image/jpeg;base64,"+MEDIA.p; $("photoThumb").style.display="block"; $("clearPhoto").style.display="inline-block";
+      $("pvImg").src="data:image/jpeg;base64,"+MEDIA.p;
+      $("linkHint").textContent="📷 Photo added — will be inside your link";
+    };
+    img.src=r.result;
+  };
+  r.readAsDataURL(f);
+}
+function clearPhoto(){
+  MEDIA.p=""; $("photoIn").value=""; $("photoThumb").style.display="none"; $("clearPhoto").style.display="none";
+  setTheme(state.theme,false); $("linkHint").textContent="Photo hat gayi";
+}
+function toggleRec(){
+  if(_rec && _rec.state==="recording"){ _rec.stop(); return; }
+  if(!navigator.mediaDevices||!window.MediaRecorder){ $("recStat").textContent="❌ Is browser me mic recording nahi"; return; }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    _stream=stream; _chunks=[]; _recSec=0;
+    var types=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"];
+    var mime=types.filter(function(t){return MediaRecorder.isTypeSupported(t);})[0]||"";
+    _rec=new MediaRecorder(stream, mime?{mimeType:mime,audioBitsPerSecond:24000}:{audioBitsPerSecond:24000});
+    var actualMime=_rec.mimeType||mime||"audio/webm";
+    _rec.ondataavailable=function(ev){ if(ev.data&&ev.data.size) _chunks.push(ev.data); };
+    _rec.onstop=function(){
+      clearInterval(_recTimer);
+      if(_stream){ _stream.getTracks().forEach(function(tr){tr.stop();}); _stream=null; }
+      MEDIA.d=_recSec;
+      var blob=new Blob(_chunks,{type:actualMime});
+      blobToB64(blob).then(function(b64){
+        MEDIA.a=b64; MEDIA.t=actualMime;
+        $("recBtn").textContent="🎙️ Record voice (max 6s)"; $("recBtn").classList.remove("rec");
+        $("recStat").textContent="✅ Voice ready ("+_recSec+"s)";
+        $("playRec").style.display="inline-block"; $("clearVoice").style.display="inline-block";
+        $("pvVoice").style.display="flex";
+        $("linkHint").textContent="🎙️ Voice wish added — will be inside your link";
+      });
+    };
+    _rec.start(250);
+    $("recBtn").textContent="⏹ Stop recording"; $("recBtn").classList.add("rec");
+    _recTimer=setInterval(function(){ _recSec++; $("recStat").textContent="🔴 Recording… "+_recSec+"s / 6s"; if(_recSec>=6) _rec.stop(); },1000);
+  }).catch(function(){ $("recStat").textContent="❌ Mic permission nahi mila — browser me Allow karo"; });
+}
+function playRec(){ if(!MEDIA.a) return; if(_voiceEl){_voiceEl.pause();_voiceEl=null;}
+  _voiceEl=new Audio("data:"+MEDIA.t+";base64,"+MEDIA.a); _voiceEl.play(); }
+function clearVoice(){ MEDIA.a=""; MEDIA.t=""; MEDIA.d=0; $("playRec").style.display="none"; $("clearVoice").style.display="none"; $("recStat").textContent=""; $("pvVoice").style.display="none"; }
+function b64u(bytes){ var s=""; for(var i=0;i<bytes.length;i+=8192) s+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+  return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); }
+function unb64u(str){ var s=str.replace(/-/g,"+").replace(/_/g,"/"); while(s.length%4) s+="=";
+  var bin=atob(s), out=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++) out[i]=bin.charCodeAt(i); return out; }
+async function gzipBytes(bytes){
+  if(typeof CompressionStream==="undefined") return null;
+  try{ return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer()); }catch(e){ return null; }
+}
+async function gunzipBytes(bytes){
+  if(typeof DecompressionStream==="undefined") return null;
+  try{ return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()); }catch(e){ return null; }
+}
+async function packMedia(){
+  if(!MEDIA.p&&!MEDIA.a) return "";
+  var raw=new TextEncoder().encode(JSON.stringify({p:MEDIA.p,a:MEDIA.a,t:MEDIA.t,d:MEDIA.d}));
+  var gz=await gzipBytes(raw);
+  return (gz?"g":"p")+b64u(gz||raw);
+}
+async function unpackMedia(frag){
+  var s=frag.replace(/^#m=/,""); if(!s) return;
+  try{
+    var code=s.charAt(0), bytes=unb64u(s.slice(1));
+    if(code==="g"){ var g=await gunzipBytes(bytes); if(g) bytes=g; }
+    var obj=JSON.parse(new TextDecoder().decode(bytes));
+    MEDIA.p=obj.p||""; MEDIA.a=obj.a||""; MEDIA.t=obj.t||"audio/webm"; MEDIA.d=obj.d||0;
+    if(MEDIA.p){ $("vImg").src="data:image/jpeg;base64,"+MEDIA.p; }
+    if(MEDIA.a){ $("vVoice").style.display="flex"; $("vVoiceDur").textContent=MEDIA.d?"("+MEDIA.d+"s)":""; }
+  }catch(e){ /* ignore broken payload */ }
+}
+function playVoiceWish(){
+  if(!MEDIA.a) return;
+  if(_voiceEl){ _voiceEl.pause(); _voiceEl=null; $("vVoice").classList.remove("playing"); return; }
+  _voiceEl=new Audio("data:"+MEDIA.t+";base64,"+MEDIA.a);
+  $("vVoice").classList.add("playing");
+  _voiceEl.onended=function(){ $("vVoice").classList.remove("playing"); _voiceEl=null; };
+  _voiceEl.play().catch(function(){ $("vVoice").classList.remove("playing"); });
+}
+$("vVoice").addEventListener("click",playVoiceWish);
+
 $("generate").addEventListener("click",function(){
   var to=$("toName").value.trim()||"Friend", from=$("fromName").value.trim()||"Your Friend", msg=$("msg").value.trim()||PRESETS.warm;
   var base=location.href.split("?")[0].split("#")[0];
@@ -393,8 +520,17 @@ $("generate").addEventListener("click",function(){
   if(window.__burst) window.__burst(innerWidth*.5,innerHeight*.3,48);
   shortenUrl(url).then(function(short){
     if(myGen!==state.gen) return;
-    if(short){ state.link=short; $("linkurl").textContent=short; $("linkHint").textContent="✅ Short link ready — tap karke copy karo"; setShareLinks(short); }
-    else { $("linkurl").textContent=url; $("linkHint").textContent="Link ready — tap karke copy karo"; }
+    var finalLink=short||url;
+    packMedia().then(function(payload){
+      if(myGen!==state.gen) return;
+      if(payload) finalLink+="#m="+payload;
+      state.link=finalLink;
+      $("linkurl").textContent=finalLink;
+      $("linkHint").textContent=payload
+        ? "✅ Photo / voice inside link! WhatsApp par bhejo (long link normal hai)"
+        : "✅ Short link ready — tap karke copy karo";
+      setShareLinks(finalLink);
+    });
   });
 });
 if(navigator.share) $("nativeShare").style.display="block";
@@ -421,7 +557,8 @@ if(!document.getElementById("fallAnim")){
 
 /* ---- receiver cinematic open (bang-motion: camera push + staggered living type) ---- */
 var params=new URLSearchParams(location.search);
-var isReceiver=params.has("n")||params.has("s")||params.has("to")||params.has("from");
+var hasMediaFrag=/^#m=/.test(location.hash||"");
+var isReceiver=params.has("n")||params.has("s")||params.has("to")||params.has("from")||hasMediaFrag;
 var rTo=params.get("n")||params.get("to"), rFrom=params.get("from")||params.get("s");
 var rMsg=params.get("m")||params.get("msg");
 if(rMsg&&/^p[0-3]$/.test(rMsg)) rMsg=PRESETS[["warm","ambition","family","short"][+rMsg.slice(1)]];
@@ -443,6 +580,7 @@ function openCard(){
   $("replayBtn").style.display="block";
   if(HAS_GSAP){ buildOpenTl(); if(openTl) openTl.play(0); }
   if(!musicOn) $("musicBtn").click();
+  if(MEDIA.a) setTimeout(playVoiceWish,1200);
   if(!RM) gsap.to("#world",{scale:1.06,duration:1.6,ease:"power2.out",yoyo:true,repeat:1});
 }
 if(isReceiver){
@@ -454,8 +592,9 @@ if(isReceiver){
   $("vFrom").textContent=rFrom||"Your Friend";
   $("vMsg").textContent=rMsg||PRESETS.warm;
   $("tapTitle").textContent=(rTo?"🎁 "+rTo+", a 2027 wish awaits!":"A 2027 wish is waiting!");
-  $("createOwn").href=location.href.split("?")[0];
+  $("createOwn").href=location.href.split("?")[0].split("#")[0];
   document.title="✨ Happy New Year 2027, "+(rTo||"Friend")+"!";
+  if(hasMediaFrag){ unpackMedia(location.hash); }
   splitChars($("vMc")); splitChars($("vYn"));
   addParallax($("vCard"),$("vCam"));
   buildOpenTl();

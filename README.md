@@ -16,3 +16,11 @@ GitHub Pages: https://Psagar89.github.io/newyear-motion/
 
 ## Use
 Enter friend name, your name, message or preset, pick poster → Generate → share magic link.
+
+## 📷 Photo + 🎙️ Voice Wish (v2)
+Creator panel me optional **Add photo** aur **Record voice (max 6s)** buttons hain.
+Dono media browser me compress (photo ≤280px JPEG, voice 24kbps) hokar **gzip + base64url**
+me `#m=...` URL fragment ke andar encode hote hain — **koi server/upload nahi, 100% private**.
+Short link + fragment ke saath WhatsApp/Telegram par share hota hai; receiver gift tap karte hi
+photo background ban jata hai aur voice wish auto-play hoti hai ( replay ke liye gold voice bar ).
+`node test_ny_media.js` → 4/4 PASS (gzip round-trip + fallback).
