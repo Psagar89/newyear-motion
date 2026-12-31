@@ -10,9 +10,9 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://newyear-motion.vercel.app/">
 <meta property="og:site_name" content="New Year Motion Card">
-<meta property="og:image" content="https://newyear-motion.vercel.app/images/gold-2027.jpg">
+<meta property="og:image" content="https://newyear-motion.vercel.app/images/ny-skyline.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://newyear-motion.vercel.app/images/gold-2027.jpg">
+<meta name="twitter:image" content="https://newyear-motion.vercel.app/images/ny-skyline.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
@@ -61,11 +61,13 @@
   .presets{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
   .chip{background:rgba(255,255,255,.11);border:1px solid rgba(255,209,102,.3);color:#fff;border-radius:999px;padding:7px 13px;font-size:12.5px;cursor:pointer;font-family:inherit}
   .chip:active{transform:scale(.96)}
-  .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:6px}
-  .themebtn{border:2.5px solid rgba(255,255,255,.18);border-radius:13px;padding:0;overflow:hidden;cursor:pointer;background:#1a0a0a;position:relative}
-  .themebtn img{width:100%;aspect-ratio:3/3.3;object-fit:cover;display:block}
-  .themebtn span{position:absolute;inset:auto 0 0;font-size:10.5px;font-weight:800;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8));padding:14px 4px 6px;text-shadow:0 1px 4px #000}
-  .themebtn.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+  .themes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+  @media(max-width:420px){.themes{grid-template-columns:repeat(3,1fr)}}
+  .themebtn{border:2.5px solid rgba(255,255,255,.18);border-radius:13px;padding:0;overflow:hidden;cursor:pointer;background:#1a0a0a;position:relative;transition:transform .15s}
+  .themebtn:hover{transform:translateY(-2px)}
+  .themebtn img{width:100%;aspect-ratio:3/3.8;object-fit:cover;display:block}
+  .themebtn span{position:absolute;inset:auto 0 0;font-size:10px;font-weight:800;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.85));padding:14px 4px 6px;text-shadow:0 1px 4px #000}
+  .themebtn.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 10px 22px rgba(245,158,11,.35)}
   .btn{display:block;width:100%;border:none;border-radius:14px;padding:15px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;text-align:center;text-decoration:none}
   .btn-main{background:linear-gradient(90deg,#b45309,#f59e0b,#fde047);color:#1c0a04;margin-top:18px;box-shadow:0 12px 30px rgba(245,158,11,.4)}
   .btn-main:active{transform:scale(.98)}
@@ -139,10 +141,10 @@
 <div class="wrap">
   <div class="logo">✨ New Year Motion Card · PS Empire Studio</div>
   <header>
-    <h1><span class="hw">Happy New Year,</span> <span class="hw shimmer">2027!</span></h1>
+    <h1><span class="hw">Happy New Year</span> <span class="hw shimmer">2027!</span></h1>
     <div class="yrline hw">A wish that moves.</div>
-    <p class="sub">Pick a golden poster, add two names &amp; a message — get a cinematic magic link. Your friend taps the gift 🎁 and the wish opens like a movie title.</p>
-    <div class="pill">✨ Free · No signup · Share on WhatsApp</div>
+    <p class="sub">7 premium 2027 posters — chrome skyline, gold fireworks, capsule gift, journey, forest sunrise. Pick one, add names &amp; a message (photo + voice bhi!), get a cinematic magic link 🎁</p>
+    <div class="pill">⏳ New Year 2027 in <b id="countdown" style="color:#fff;font-variant-numeric:tabular-nums">…</b> · Free · No signup · Photo + Voice</div>
   </header>
 
   <main class="grid" id="creator">
@@ -195,7 +197,7 @@
 
     <section class="stage">
       <div class="poster" id="previewCard">
-        <div class="cam" id="pvCam"><img class="poster-img" id="pvImg" src="images/gold-2027.jpg" alt="New Year 2027 poster"></div>
+        <div class="cam" id="pvCam"><img class="poster-img" id="pvImg" src="images/ny-skyline.jpg" alt="New Year 2027 poster"></div>
         <div class="scrim"></div>
         <div class="bigyear"><div class="mc">Happy New Year</div><div class="yn">2027</div></div>
         <div class="glass">
@@ -217,7 +219,7 @@
 
   <section id="viewer" style="display:none;max-width:520px;margin:20px auto 0">
     <div class="poster" id="vCard">
-      <div class="cam" id="vCam"><img class="poster-img" id="vImg" src="images/gold-2027.jpg" alt="Your New Year card"></div>
+      <div class="cam" id="vCam"><img class="poster-img" id="vImg" src="images/ny-skyline.jpg" alt="Your New Year card"></div>
       <div class="scrim"></div>
       <div class="bigyear"><div class="mc" id="vMc">Happy New Year</div><div class="yn" id="vYn">2027</div></div>
       <div class="glass">
@@ -277,14 +279,15 @@ var PRESETS = {
   short:"Happy New Year 2027! Wishing you joy, luck and a year full of beautiful surprises ✨"
 };
 var THEMES=[
-  {k:"gold2027", n:"2027 Gold",   f:"gold-2027.jpg",    o:"50% 42%"},
-  {k:"velvet",   n:"Gold Velvet", f:"gold-script.jpg",  o:"50% 38%"},
-  {k:"tree",     n:"Gold Tree",   f:"gold-tree.jpg",    o:"50% 42%"},
-  {k:"bokeh",    n:"Golden Bokeh",f:"bokeh-baubles.jpg",o:"50% 45%"},
-  {k:"stage",    n:"Golden Stage",f:"stage.jpg",        o:"50% 50%"},
-  {k:"emerald",  n:"Emerald Gold",f:"green-script.jpg", o:"50% 38%"}
+  {k:"skyline",  n:"Crown Skyline", f:"ny-skyline.jpg",  o:"50% 45%"},
+  {k:"capsule",  n:"Capsule Gift",  f:"ny-capsule.jpg",  o:"50% 40%"},
+  {k:"journey",  n:"Welcome Journey",f:"ny-journey.jpg", o:"50% 42%"},
+  {k:"forest",   n:"Forest Sunrise",f:"ny-forest.jpg",   o:"50% 42%"},
+  {k:"fireworks",n:"Black Gold FW", f:"ny-fireworks.jpg",o:"50% 38%"},
+  {k:"chrome",   n:"Liquid Chrome", f:"ny-chrome.jpg",   o:"50% 45%"},
+  {k:"confetti", n:"Confetti Joy",  f:"ny-confetti.jpg", o:"50% 45%"}
 ];
-var state={theme:"gold2027",link:""};
+var state={theme:"skyline",link:""};
 function themeByKey(k){ for(var i=0;i<THEMES.length;i++) if(THEMES[i].k===k) return THEMES[i]; return THEMES[0]; }
 
 /* ---- fireworks / golden sparks (persistent living background) ---- */
@@ -542,6 +545,14 @@ $("copyBtn").addEventListener("click",function(){ var done=function(){ $("copied
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(state.link).then(done).catch(fallback); else fallback();
 });
 
+function tickCountdown(){
+  var now=new Date(), target=new Date(2027,0,1);
+  if(now>new Date(2027,0,1,23,59)) target=new Date(2028,0,1);
+  var d=target-now;
+  var el=document.getElementById("countdown");
+  if(el) el.textContent=Math.floor(d/864e5)+"d "+(Math.floor(d/36e5)%24)+"h "+(Math.floor(d/6e4)%60)+"m "+(Math.floor(d/1e3)%60)+"s";
+}
+tickCountdown(); setInterval(tickCountdown,1000);
 function confettiBurst(){
   if(RM) return;
   var em=["✨","🎁","⭐","🎉","🎊","🥂","💫"];
@@ -587,7 +598,7 @@ if(isReceiver){
   $("creator").style.display="none";
   document.querySelector(".sub").textContent="Someone made a 2027 motion card just for you ✨ Tap the gift to open your surprise!";
   $("viewer").style.display="block";
-  var t=themeByKey(params.get("t")||"gold2027"); applyThemeToPoster(t,$("vCard"),$("vImg"));
+  var t=themeByKey(params.get("t")||"skyline"); applyThemeToPoster(t,$("vCard"),$("vImg"));
   $("vTo").textContent="Dear "+(rTo||"Friend")+",";
   $("vFrom").textContent=rFrom||"Your Friend";
   $("vMsg").textContent=rMsg||PRESETS.warm;
